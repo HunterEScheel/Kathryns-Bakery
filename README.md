@@ -29,9 +29,10 @@ React + Vite PWA for Kathryn's Bakery: a public site, plus admin tools for inven
 
 ## 1. Supabase setup
 
-The bakery shares a Supabase project with other apps, so everything it creates is prefixed `bakery_` (tables, functions, triggers, and the `bakery-images` bucket). It uses the project's existing Auth users, and its admin check uses the shared `site_admins` table and `is_site_admin()` function.
+The bakery shares a Supabase project with other apps, so its tables and functions live in their own `bakery` schema (e.g. `bakery.products`), and photos go in the `bakery-images` bucket. It uses the project's existing Auth users, and its admin check uses the shared `site_admins` table and `is_site_admin()` function.
 
-1. In the **SQL Editor**, run the files in `supabase/migrations/` in order (`0001_init.sql`, then `0002_timeline.sql`). You can also run `supabase/seed.sql` for starter content. Both are safe to re-run.
+1. In the **SQL Editor**, run the files in `supabase/migrations/` in order (`0001_init.sql`, `0002_timeline.sql`, then `0003_bakery_schema.sql`, which moves everything into the `bakery` schema).
+   Then go to **Project Settings → Data API → Exposed schemas** and add `bakery`, or the app can't reach its tables. You can also run `supabase/seed.sql` for starter content. Both are safe to re-run.
 2. Staff sign in with their existing accounts in the project. To add someone new, use **Authentication → Users**, or let them use magic-link sign-in.
 3. Give someone admin access, if they don't already have it from another app:
    ```sql

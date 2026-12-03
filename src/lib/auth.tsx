@@ -39,7 +39,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
     setLoading(true);
     // Admins are listed in the project-wide public.site_admins table.
-    supabase.rpc('is_site_admin').then(({ data }) => {
+    supabase.schema('public').rpc('is_site_admin').then(({ data }) => {
       setIsAdmin(data === true);
       setLoading(false);
     });

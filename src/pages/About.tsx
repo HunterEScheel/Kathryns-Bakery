@@ -4,7 +4,7 @@ import Loading from '../components/Loading';
 import ErrorNote from '../components/ErrorNote';
 import type { SiteContent } from '../lib/types';
 
-// Shown only when bakery_site_content has no rows yet.
+// Shown only when site_content has no rows yet.
 const FALLBACK: SiteContent[] = [
   { key: 'about', title: 'About Us', body: 'Small-batch, 100% gluten-free desserts, made from scratch.' },
   { key: 'mission', title: 'Our Mission', body: 'Simple, honest ingredients — labeled clearly so you always know what you are eating.' },
